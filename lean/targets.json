@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211901-0C6D-AlternatingAdjacentSumPolytopeEhrhartNumeratorUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $d\\ge 2$ and $s\\ge 1$, let\n\n$$\nP_d^{(s)}=\\left\\{x\\in\\mathbb R_{\\ge 0}^{d}:\\ x_i+x_{i+1}\\le s+\\delta_i\\quad(1\\le i<d)\\right\\}\n$$\n\nwhere $\\delta_i=0$ for odd $i$ and $\\delta_i=1$ for even $i$. For each nonnegative integer $m$, write $L_d^{(s)}(m)=\\#(mP_d^{(s)}\\cap\\mathbb Z^d)$. Define the Ehrhart numerator by\n\n$$\n\\sum_{m\\ge 0} L_d^{(s)}(m)z^m\n= \\frac{h_d^{(s)}(z)}{(1-z)^{d+1}},\n\\qquad\nh_d^{(s)}(z)=\\sum_{k=0}^d h_{d,k}^{(s)}z^k.\n$$\n\nIs $h_d^{(s)}(z)$ unimodal for every such $d$ and $s$? In other words, for each pair, is there an integer $p$ with $0\\le p\\le d$ such that\n\n$$\nh_{d,0}^{(s)}\\le\\cdots\\le h_{d,p}^{(s)}\\ge\\cdots\\ge h_{d,d}^{(s)}?\n$$",
+          "title": "Unimodality of Ehrhart numerators of alternating adjacent-sum polytopes",
+          "value": "Determine whether the Ehrhart numerator coefficients are unimodal throughout this family of lattice polytopes with alternating adjacent-sum bounds."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$ 和 $s\\ge 1$ 为整数。令\n\n$$\nP_d^{(s)}=\\left\\{x\\in\\mathbb R_{\\ge 0}^{d}:\\ x_i+x_{i+1}\\le s+\\delta_i\\quad(1\\le i<d)\\right\\}\n$$\n\n其中 $i$ 为奇数时 $\\delta_i=0$，$i$ 为偶数时 $\\delta_i=1$。对每个非负整数 $m$，记 $L_d^{(s)}(m)=\\#(mP_d^{(s)}\\cap\\mathbb Z^d)$。Ehrhart 分子多项式定义为\n\n$$\n\\sum_{m\\ge 0} L_d^{(s)}(m)z^m\n= \\frac{h_d^{(s)}(z)}{(1-z)^{d+1}},\n\\qquad\nh_d^{(s)}(z)=\\sum_{k=0}^d h_{d,k}^{(s)}z^k.\n$$\n\n对每组这样的 $d$ 和 $s$，$h_d^{(s)}(z)$ 都是单峰的吗？也就是说，是否总存在整数 $p$，满足 $0\\le p\\le d$，使得\n\n$$\nh_{d,0}^{(s)}\\le\\cdots\\le h_{d,p}^{(s)}\\ge\\cdots\\ge h_{d,d}^{(s)}?\n$$",
+          "title": "交替相邻和多面体的 Ehrhart 分子多项式的单峰性",
+          "value": "判定这族带交替相邻和约束的格多面体的 Ehrhart 分子多项式系数是否总是单峰。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xinru Jiang",
+          "Suzhen Wen",
+          "Yueming Zhong"
+        ],
+        "locator": "Section Four, page forty-eight, the first question under Q Two.",
+        "path": "README.md",
+        "prior_credit": "Xinru Jiang, Suzhen Wen, and Yueming Zhong posed the universal unimodality question in the first version of their paper.",
+        "revision": "ed442c7adabf8cffdcee788c0a4b8b935591d2ba",
+        "sha256": "1f19cce54b04bd84b0b7ac1a488475c606414e7bcd5e992c7a72cd34d44f777c"
+      },
+      "state": "preparing",
+      "target_digest": "b2dd3964b885c27db80c444c54b81d84a3f40e8521a6ad3291a8b3326d9b3ba0"
+    }
+  }
 }
