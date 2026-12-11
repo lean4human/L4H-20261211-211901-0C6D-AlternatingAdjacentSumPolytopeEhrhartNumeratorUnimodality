@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value zero of the first Lean parameter gives dimension two. The value one of the second parameter is admitted, and all odd and even admissible dimensions occur.",
+      "clause": "parameters",
+      "conclusion": "For every pair allowed by Equation One, the target asks for a peak in the corresponding Ehrhart numerator coefficient list.",
+      "definitions": "The paper's dimension is the natural parameter plus two, and the second natural parameter is the paper's alternating upper-bound parameter.",
+      "dependencies": "The outer parameterization uses natural numbers. The admissible range is fixed by Section One, Equation One, of the original paper.",
+      "hypotheses": "The lower bound of two on the dimension is built into the parameterization. The lower bound of one on the second parameter is an explicit implication.",
+      "nonvacuity": "Dimension two and bound one provide an admissible instance. Both parameters can then vary without an upper bound.",
+      "quantifiers": "The two outer natural parameters are universally quantified. Adding two to the first gives a bijection onto all admissible integer dimensions.",
+      "scope_and_credit": "Jiang, Wen, and Zhong define this parameter range on page two and use it in the first question under Question Two on page forty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two the single edge uses the lower bound. At zero dilation the candidate coordinates all equal zero and the sole candidate satisfies every edge constraint.",
+      "clause": "polytope-and-count",
+      "conclusion": "For positive dilation a filtered vector divided by the dilation lies in the source polytope. Every lattice point of the dilate satisfies the scaled inequalities and the coordinate cap. The filter cardinality is the Ehrhart count.",
+      "definitions": "A lattice point has nonnegative integral coordinates. The two consecutive coordinates at a zero-based edge are selected by castSucc and succ. Remainder modulo two assigns the lower bound to the first edge.",
+      "dependencies": "Equation One gives the alternating bounds and Section Three defines the lattice count. Finite functions with bounded natural coordinates and a cardinality implement that count.",
+      "hypotheses": "Each coordinate lies on at least one edge because the dimension is at least two. Nonnegativity and the greatest scaled edge bound give the inclusive coordinate cap.",
+      "nonvacuity": "The all-zero vector belongs to every filtered set. The coordinate cap includes all integers from zero through the largest possible scaled edge bound.",
+      "quantifiers": "For each nonnegative dilation the filter checks every path edge for each candidate vector of the specified dimension.",
+      "scope_and_credit": "The counting function is for the open-path polytope defined by Jiang, Wen, and Zhong. The cyclic family adds a closing edge and answers a different question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The generating series includes the constant term from the zero dilate. The numerator has degree at most the dimension, so a shorter numerator is represented with trailing zero coefficients.",
+      "clause": "ehrhart-numerator",
+      "conclusion": "Taking coefficients of the product with the Ehrhart denominator gives the same signed binomial convolution used by the frozen target.",
+      "definitions": "The Ehrhart numerator comes from multiplying the lattice count series by the power of one minus the series variable with exponent one above the dimension.",
+      "dependencies": "Page twenty-six Equation Fifty-seven supplies the generating identity and Lemma Three dot One supplies its extraction formula. Lean uses the coefficient formula directly.",
+      "hypotheses": "Equation One gives a lattice polytope. It has full dimension since a small positive constant vector satisfies all inequalities strictly for every allowed bound.",
+      "nonvacuity": "The constant coefficient equals the lattice count of the zero dilate, which is one. Thus the numerator and its coefficient list are defined and nonempty.",
+      "quantifiers": "For each admissible dimension and bound the generating function covers every nonnegative dilation, and the numerator has coefficient indices from zero through the dimension.",
+      "scope_and_credit": "The numerator is the invariant studied by Jiang, Wen, and Zhong for the alternating family. Its representation by inversion retains the polynomial tested by their unimodality question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero dilation each coordinate domain has size one and every edge inequality reads zero at both sides, including the single edge in dimension two.",
+      "clause": "zero-dilate",
+      "conclusion": "There is precisely one lattice point in the zero dilate. The finite function filter returns that same count for the zero argument.",
+      "definitions": "Multiplication of a nonempty polytope by zero about the origin yields the singleton zero vector. The Lean coordinate domain at zero dilation has exactly one value.",
+      "dependencies": "Equation Fifty-seven uses one as the degree-zero term of the Ehrhart series. The finite coordinate domain and its filter give the corresponding count in Lean.",
+      "hypotheses": "The polytope is nonempty since its zero vector satisfies all edge bounds. At zero dilation the scaled edge bounds all vanish.",
+      "nonvacuity": "The unique vector represented by this product of singleton coordinate domains satisfies the filter, so the zero-dilation term contributes the count one.",
+      "quantifiers": "The count is defined for every natural dilation, including zero, which is also reached as the last summand of every inversion calculation.",
+      "scope_and_credit": "The zero-dilation convention gives the constant term of the authors' Ehrhart series for every admissible dimension in the open-path family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At coefficient index zero the sum consists of the sole zero-dilate term and equals one. At the dimension the final entry is included, even when it vanishes.",
+      "clause": "ehrhart-inversion",
+      "conclusion": "The integer-valued Lean sum equals the coefficient given by Equation Fifty-eight. Its integer casts preserve the binomial and count values and allow the alternating sign.",
+      "definitions": "The binomial factor has upper argument equal to the dimension plus one, the sign alternates with the summation index, and the lattice count is taken at the difference of the indices.",
+      "dependencies": "Lemma Three dot One on page twenty-six supplies the inversion rule. The Lean characterizations use the same natural binomial coefficients and perform the signed arithmetic in the integers.",
+      "hypotheses": "The finite range enforces that the summation index never exceeds the coefficient index, so the natural subtraction agrees with ordinary subtraction throughout the sum.",
+      "nonvacuity": "The sum has at least one term for every used index. Standard nonnegativity for Ehrhart numerators ensures the trailing zeros preserve weak unimodality.",
+      "quantifiers": "The needed coefficient indices range from zero through the dimension. For each such index the summation index runs from zero through the coefficient index, inclusive.",
+      "scope_and_credit": "The coefficient convention and the displayed formula come from the cited paper and express the coefficient list for the authors' original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The increasing segment is empty for a peak at zero and the decreasing segment is empty for a peak at the dimension. Equality allows a plateau at the maximum.",
+      "clause": "weak-unimodality",
+      "conclusion": "The adjacent weak inequalities give exactly the displayed weak unimodality chain. Transitivity gives the corresponding ordering along each segment.",
+      "definitions": "The left side of the peak has weakly increasing coefficients. The right side has weakly decreasing coefficients, as expressed by comparison with the next entry.",
+      "dependencies": "The coefficient comparisons use the integer order and the inversion coefficients defined in the same target. No root condition or Gorenstein classification is needed.",
+      "hypotheses": "The peak index is at most the dimension. The increasing segment stops at the peak, and the decreasing segment compares adjacent entries only within the coefficient list.",
+      "nonvacuity": "The list always has the constant coefficient one and at least three slots by the dimension bound. Allowing an endpoint peak still imposes every adjacent comparison on one side.",
+      "quantifiers": "Each allowed pair of parameters has its own existential natural peak index. Within that pair the two inequalities quantify all adjacent index pairs on the corresponding side.",
+      "scope_and_credit": "This is the affirmative proposition answering the first question under Question Two posed by Jiang, Wen, and Zhong. The two other questions in that paragraph have their own conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "799e85d3f31cc0fb3e7e3ea856131f44ee8e6aae37fa50c4aea0e46ed31ab0e0",
+  "repository": "lean4human/L4H-20261211-211901-0C6D-AlternatingAdjacentSumPolytopeEhrhartNumeratorUnimodality",
+  "reviewer_operation": "site-review-acxXsGwjow8Wke_cSXDSE6EDPbU7IKk8GDx89m0QZZA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation One on page two fixes both integer parameters and the alternating open-path inequalities. Page twenty-six defines the Ehrhart count and numerator and supplies their coefficient relation in Lemma Three dot One. The zero dilate and trailing coefficients are included. The weak peak condition is the affirmative direction of the first question under Question Two on page forty-eight. Its universal scope is also explicit in Remark Three dot Nineteen. The real-rootedness and interlacing questions have separate conclusions.",
+  "source_digest": "1f19cce54b04bd84b0b7ac1a488475c606414e7bcd5e992c7a72cd34d44f777c",
+  "target_id": "proposition"
+}

@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $d\\ge 2$ and $s\\ge 1$, let",
+      "id": "parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n s : ℕ), 1 ≤ s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_d^{(s)}=\\left\\{x\\in\\mathbb R_{\\ge 0}^{d}:\\ x_i+x_{i+1}\\le s+\\delta_i\\quad(1\\le i<d)\\right\\}\n$$\n\nwhere $\\delta_i=0$ for odd $i$ and $\\delta_i=1$ for even $i$. For each nonnegative integer $m$, write $L_d^{(s)}(m)=\\#(mP_d^{(s)}\\cap\\mathbb Z^d)$.",
+      "id": "polytope-and-count",
+      "lean_fragment": "    let latticeCount (m : ℕ) : ℕ :=\n      (Finset.univ.filter (fun x : Fin (n + 2) → Fin (m * (s + 1) + 1) =>\n        ∀ i : Fin (n + 1),\n          (x i.castSucc).val + (x i.succ).val ≤ m * (s + i.val % 2))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Ehrhart numerator by\n\n$$\n\\sum_{m\\ge 0} L_d^{(s)}(m)z^m\n= \\frac{h_d^{(s)}(z)}{(1-z)^{d+1}},\n\\qquad\nh_d^{(s)}(z)=\\sum_{k=0}^d h_{d,k}^{(s)}z^k.\n$$",
+      "id": "ehrhart-numerator",
+      "lean_fragment": "    let hCoeff (k : ℕ) : ℤ :=\n      Finset.sum (Finset.range (k + 1)) (fun j =>\n        (-1 : ℤ) ^ j * (Nat.choose (n + 3) j : ℤ) * (latticeCount (k - j) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Dilations are about the origin, with $0P_d^{(s)}=\\{0\\}$.",
+      "id": "zero-dilate",
+      "lean_fragment": "    let latticeCount (m : ℕ) : ℕ :=\n      (Finset.univ.filter (fun x : Fin (n + 2) → Fin (m * (s + 1) + 1) =>\n        ∀ i : Fin (n + 1),\n          (x i.castSucc).val + (x i.succ).val ≤ m * (s + i.val % 2))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Include any trailing zeros in the coefficient sequence up to index $d$. By Ehrhart inversion the coefficients used in the question are\n\n$$\nh_{d,k}^{(s)}=\\sum_{j=0}^k(-1)^j\\binom{d+1}{j}L_d^{(s)}(k-j)\n\\qquad(0\\le k\\le d).\n$$",
+      "id": "ehrhart-inversion",
+      "lean_fragment": "    let hCoeff (k : ℕ) : ℤ :=\n      Finset.sum (Finset.range (k + 1)) (fun j =>\n        (-1 : ℤ) ^ j * (Nat.choose (n + 3) j : ℤ) * (latticeCount (k - j) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $h_d^{(s)}(z)$ unimodal for every such $d$ and $s$? In other words, for each pair, is there an integer $p$ with $0\\le p\\le d$ such that\n\n$$\nh_{d,0}^{(s)}\\le\\cdots\\le h_{d,p}^{(s)}\\ge\\cdots\\ge h_{d,d}^{(s)}?\n$$",
+      "id": "weak-unimodality",
+      "lean_fragment": "    ∃ p : ℕ, p ≤ n + 2 ∧\n      (∀ k : ℕ, k < p → hCoeff k ≤ hCoeff (k + 1)) ∧\n      (∀ k : ℕ, p ≤ k → k < n + 2 → hCoeff (k + 1) ≤ hCoeff k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed442c7adabf8cffdcee788c0a4b8b935591d2ba",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the original unimodality question using finite lattice point counts, Ehrhart inversion and the existence of a coefficient index at a weak peak for each dimension and bound.",
+      "credit": "Xinru Jiang, Suzhen Wen, and Yueming Zhong posed this universal unimodality question in the first version of their paper. The first question under Question Two in Section Four is the source.",
+      "motivation": "Ehrhart numerator coefficients encode the counts of lattice points in dilations. The authors ask whether these coefficients always rise weakly to a peak and then fall weakly when the adjacent sum bounds alternate.",
+      "statement": "For integers $d\\ge 2$ and $s\\ge 1$, let\n\n$$\nP_d^{(s)}=\\left\\{x\\in\\mathbb R_{\\ge 0}^{d}:\\ x_i+x_{i+1}\\le s+\\delta_i\\quad(1\\le i<d)\\right\\}\n$$\n\nwhere $\\delta_i=0$ for odd $i$ and $\\delta_i=1$ for even $i$. For each nonnegative integer $m$, write $L_d^{(s)}(m)=\\#(mP_d^{(s)}\\cap\\mathbb Z^d)$. Define the Ehrhart numerator by\n\n$$\n\\sum_{m\\ge 0} L_d^{(s)}(m)z^m\n= \\frac{h_d^{(s)}(z)}{(1-z)^{d+1}},\n\\qquad\nh_d^{(s)}(z)=\\sum_{k=0}^d h_{d,k}^{(s)}z^k.\n$$\n\nIs $h_d^{(s)}(z)$ unimodal for every such $d$ and $s$? In other words, for each pair, is there an integer $p$ with $0\\le p\\le d$ such that\n\n$$\nh_{d,0}^{(s)}\\le\\cdots\\le h_{d,p}^{(s)}\\ge\\cdots\\ge h_{d,d}^{(s)}?\n$$",
+      "title": "Unimodality of Ehrhart numerators of alternating adjacent-sum polytopes"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用有限格点计数和 Ehrhart 反演定义系数，并把原问题表达为每组维数和上界参数都存在一个满足弱增弱减条件的峰位。",
+      "credit": "Xinru Jiang、Suzhen Wen 和 Yueming Zhong 在论文第一版第四节第二问的首句提出全参数单峰性问题。",
+      "motivation": "Ehrhart 分子系数反映多面体不同伸缩倍数下的格点计数。原作者询问，当相邻坐标和的上界交替变化时，系数是否总能先弱增至峰值，再弱减。",
+      "statement": "设 $d\\ge 2$ 和 $s\\ge 1$ 为整数。令\n\n$$\nP_d^{(s)}=\\left\\{x\\in\\mathbb R_{\\ge 0}^{d}:\\ x_i+x_{i+1}\\le s+\\delta_i\\quad(1\\le i<d)\\right\\}\n$$\n\n其中 $i$ 为奇数时 $\\delta_i=0$，$i$ 为偶数时 $\\delta_i=1$。对每个非负整数 $m$，记 $L_d^{(s)}(m)=\\#(mP_d^{(s)}\\cap\\mathbb Z^d)$。Ehrhart 分子多项式定义为\n\n$$\n\\sum_{m\\ge 0} L_d^{(s)}(m)z^m\n= \\frac{h_d^{(s)}(z)}{(1-z)^{d+1}},\n\\qquad\nh_d^{(s)}(z)=\\sum_{k=0}^d h_{d,k}^{(s)}z^k.\n$$\n\n对每组这样的 $d$ 和 $s$，$h_d^{(s)}(z)$ 都是单峰的吗？也就是说，是否总存在整数 $p$，满足 $0\\le p\\le d$，使得\n\n$$\nh_{d,0}^{(s)}\\le\\cdots\\le h_{d,p}^{(s)}\\ge\\cdots\\ge h_{d,d}^{(s)}?\n$$",
+      "title": "交替相邻和多面体的 Ehrhart 分子多项式的单峰性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211901-0C6D-AlternatingAdjacentSumPolytopeEhrhartNumeratorUnimodality",
+  "review_scope": {
+    "boundary_cases": "Dimension two and bound one are included. The zero dilate has one point, the zeroth coefficient is one, the coefficient list includes trailing zeros through the dimension, and the peak may occur at either endpoint.",
+    "correspondence": {
+      "conclusion": "Each admissible pair admits a coefficient index between zero and the dimension, with weak increase up to that index and weak decrease after it.",
+      "correspondence": "The dimension is represented by adding two to a natural number. The filter counts exactly the points in each dilate. The signed coefficient sum uses the binomial exponent one above the dimension, and the two adjacent comparisons express the two monotonicity conditions.",
+      "definitions": "Equation One defines the lattice polytope by nonnegative coordinates and alternating adjacent-sum bounds. Equation Fifty-seven defines the Ehrhart numerator, and Equation Fifty-eight gives its coefficient inversion.",
+      "hypotheses": "The paper requires an integer dimension at least two and an integer bound parameter at least one. Each dilation is indexed by a nonnegative integer.",
+      "reviewer": "site-review-acxXsGwjow8Wke_cSXDSE6EDPbU7IKk8GDx89m0QZZA",
+      "scope": "The target takes the affirmative direction of the first question under Question Two. The paper also asks separate questions about real-rootedness and interlacing, and Question One concerns Gorenstein pairs.",
+      "source_statement": "Jiang, Wen, and Zhong ask whether the Ehrhart numerator is unimodal for every dimension and bound parameter in their family in the first question under Question Two on page forty-eight."
+    },
+    "dependencies": "The target imports Mathlib for finite enumeration, integer arithmetic, and binomial coefficients. Its correspondence uses the paper's Equation One and its Ehrhart series and inversion in Section Three.",
+    "domains": "Dimension and the bound in the paper are integers with the stated lower bounds. Lean enumerates lattice point coordinates by bounded natural numbers and computes the alternating coefficient sum in the integers.",
+    "nonvacuity": "The zero vector satisfies every scaled edge inequality. For zero dilation it is the unique candidate. The minimal admissible parameter pair is included, and the peak comparisons constrain the full coefficient sequence for each pair.",
+    "preparer": "site-publication-ed442c7adabf8cffdcee788c0a4b8b935591d2ba",
+    "reviewer": "site-review-acxXsGwjow8Wke_cSXDSE6EDPbU7IKk8GDx89m0QZZA",
+    "source_sha256": "1f19cce54b04bd84b0b7ac1a488475c606414e7bcd5e992c7a72cd34d44f777c",
+    "target_digest": "b2dd3964b885c27db80c444c54b81d84a3f40e8521a6ad3291a8b3326d9b3ba0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xinru Jiang",
+      "Suzhen Wen",
+      "Yueming Zhong"
+    ],
+    "locator": "Section Four, page forty-eight, the first question under Q Two.",
+    "path": "README.md",
+    "prior_credit": "Xinru Jiang, Suzhen Wen, and Yueming Zhong posed the universal unimodality question in the first version of their paper.",
+    "revision": "ed442c7adabf8cffdcee788c0a4b8b935591d2ba",
+    "sha256": "1f19cce54b04bd84b0b7ac1a488475c606414e7bcd5e992c7a72cd34d44f777c"
+  },
+  "source_digest": "1f19cce54b04bd84b0b7ac1a488475c606414e7bcd5e992c7a72cd34d44f777c",
+  "sources": {
+    "README.md": {
+      "sha256": "1f19cce54b04bd84b0b7ac1a488475c606414e7bcd5e992c7a72cd34d44f777c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n s : ℕ), 1 ≤ s →\n    let latticeCount (m : ℕ) : ℕ :=\n      (Finset.univ.filter (fun x : Fin (n + 2) → Fin (m * (s + 1) + 1) =>\n        ∀ i : Fin (n + 1),\n          (x i.castSucc).val + (x i.succ).val ≤ m * (s + i.val % 2))).card\n    let hCoeff (k : ℕ) : ℤ :=\n      Finset.sum (Finset.range (k + 1)) (fun j =>\n        (-1 : ℤ) ^ j * (Nat.choose (n + 3) j : ℤ) * (latticeCount (k - j) : ℤ))\n    ∃ p : ℕ, p ≤ n + 2 ∧\n      (∀ k : ℕ, k < p → hCoeff k ≤ hCoeff (k + 1)) ∧\n      (∀ k : ℕ, p ≤ k → k < n + 2 → hCoeff (k + 1) ≤ hCoeff k)\n",
+    "state": "preparing",
+    "target_digest": "b2dd3964b885c27db80c444c54b81d84a3f40e8521a6ad3291a8b3326d9b3ba0"
+  },
+  "target_id": "proposition"
+}

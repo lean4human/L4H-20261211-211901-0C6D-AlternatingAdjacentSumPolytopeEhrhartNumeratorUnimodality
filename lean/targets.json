@@ -24,6 +24,30 @@
           "value": "判定这族带交替相邻和约束的格多面体的 Ehrhart 分子多项式系数是否总是单峰。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two and bound one are included. The zero dilate has one point, the zeroth coefficient is one, the coefficient list includes trailing zeros through the dimension, and the peak may occur at either endpoint.",
+        "correspondence": {
+          "conclusion": "Each admissible pair admits a coefficient index between zero and the dimension, with weak increase up to that index and weak decrease after it.",
+          "correspondence": "The dimension is represented by adding two to a natural number. The filter counts exactly the points in each dilate. The signed coefficient sum uses the binomial exponent one above the dimension, and the two adjacent comparisons express the two monotonicity conditions.",
+          "definitions": "Equation One defines the lattice polytope by nonnegative coordinates and alternating adjacent-sum bounds. Equation Fifty-seven defines the Ehrhart numerator, and Equation Fifty-eight gives its coefficient inversion.",
+          "hypotheses": "The paper requires an integer dimension at least two and an integer bound parameter at least one. Each dilation is indexed by a nonnegative integer.",
+          "reviewer": "site-review-acxXsGwjow8Wke_cSXDSE6EDPbU7IKk8GDx89m0QZZA",
+          "scope": "The target takes the affirmative direction of the first question under Question Two. The paper also asks separate questions about real-rootedness and interlacing, and Question One concerns Gorenstein pairs.",
+          "source_statement": "Jiang, Wen, and Zhong ask whether the Ehrhart numerator is unimodal for every dimension and bound parameter in their family in the first question under Question Two on page forty-eight."
+        },
+        "dependencies": "The target imports Mathlib for finite enumeration, integer arithmetic, and binomial coefficients. Its correspondence uses the paper's Equation One and its Ehrhart series and inversion in Section Three.",
+        "domains": "Dimension and the bound in the paper are integers with the stated lower bounds. Lean enumerates lattice point coordinates by bounded natural numbers and computes the alternating coefficient sum in the integers.",
+        "evidence": {
+          "audit_sha256": "d2ad6b19e854208da97654ba55d49600ab02c55e11c750c0ba2f32191923f243",
+          "owner_pull_request": 1,
+          "proposal_sha256": "799e85d3f31cc0fb3e7e3ea856131f44ee8e6aae37fa50c4aea0e46ed31ab0e0"
+        },
+        "nonvacuity": "The zero vector satisfies every scaled edge inequality. For zero dilation it is the unique candidate. The minimal admissible parameter pair is included, and the peak comparisons constrain the full coefficient sequence for each pair.",
+        "preparer": "site-publication-ed442c7adabf8cffdcee788c0a4b8b935591d2ba",
+        "reviewer": "site-review-acxXsGwjow8Wke_cSXDSE6EDPbU7IKk8GDx89m0QZZA",
+        "source_sha256": "1f19cce54b04bd84b0b7ac1a488475c606414e7bcd5e992c7a72cd34d44f777c",
+        "target_digest": "b2dd3964b885c27db80c444c54b81d84a3f40e8521a6ad3291a8b3326d9b3ba0"
+      },
       "source": {
         "authors": [
           "Xinru Jiang",
@@ -36,7 +60,7 @@
         "revision": "ed442c7adabf8cffdcee788c0a4b8b935591d2ba",
         "sha256": "1f19cce54b04bd84b0b7ac1a488475c606414e7bcd5e992c7a72cd34d44f777c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2dd3964b885c27db80c444c54b81d84a3f40e8521a6ad3291a8b3326d9b3ba0"
     }
   }
